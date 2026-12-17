@@ -120,3 +120,20 @@ target_link_libraries(misc_test PRIVATE
 )
 
 pico_add_extra_outputs(misc_test)
+
+# stdio_extra_test
+
+add_executable(stdio_extra_test
+    stdio_extra_test.cpp
+)
+
+pico_enable_stdio_uart(stdio_extra_test 0)
+pico_enable_stdio_usb(stdio_extra_test 1)
+
+target_link_libraries(stdio_extra_test PRIVATE
+    pico_stdlib
+    pico_stdio_usb
+    misc
+)
+
+pico_add_extra_outputs(stdio_extra_test)
