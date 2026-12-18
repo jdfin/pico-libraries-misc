@@ -1,4 +1,6 @@
 
+#include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 //
 #include "pico/status_led.h"
@@ -16,6 +18,13 @@ static const int32_t led_off_us = 900000; // 0.9s
 
 bool stdiox_wait_usb(int32_t timeout_us)
 {
+    return stdiox_wait_usb_cb(timeout_us, NULL, NULL);
+}
+
+
+bool stdiox_wait_usb_cb(int32_t timeout_us, bool (*abort_cb)(void *abort_arg),
+                        void *abort_arg)
+{
     status_led_init(); // turns it off if it was on
 
     stdio_init_all();
@@ -27,6 +36,8 @@ bool stdiox_wait_usb(int32_t timeout_us)
     // timeout_us == 0 will never execute the while loop
     // timeout_us == -1 means "wait forever"
     while (timeout_us == -1 || (end_us - (int32_t)time_us_32()) > 0) {
+        if (abort_cb != NULL && abort_cb(abort_arg))
+            break;
         if (stdio_usb_connected()) {
             status_led_set_state(false);
             sleep_ms(100);
