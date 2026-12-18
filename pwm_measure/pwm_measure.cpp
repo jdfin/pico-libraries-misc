@@ -184,7 +184,9 @@ static void init_pwm_in()
 }
 
 
-static void gpio_irq_handler(uint gpio, uint32_t events, [[maybe_unused]] intptr_t arg)
+static void gpio_irq_handler([[maybe_unused]] uint gpio,
+                             [[maybe_unused]] uint32_t events,
+                             [[maybe_unused]] intptr_t arg)
 {
     // should only be called for pwm_in_gpio
     assert(gpio == pwm_in_gpio);
